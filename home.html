@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angeloqt</title>
+  
+  <!-- Tailwind CSS for clean styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Updated Premium Google Fonts: Montserrat (Main) & Playfair Display (Aesthetic Script) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #fff5f6; /* Matching clean, soft warm-pink background */
+      font-family: 'Montserrat', sans-serif; /* Clean aesthetic font */
+    }
+    .font-cursive {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+    /* Smooth fade transition for content changes */
+    .fade-transition {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-out {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    .fade-in {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 select-none">
+
+  <!-- Main Card Container: Updated with clean borders, warm white backdrop, and soft pink shadows -->
+  <div class="bg-white rounded-3xl border-[1.5px] border-[#ffd1dc] p-6 md:p-8 shadow-[0_10px_30px_rgba(255,182,193,0.3)] max-w-md w-full text-center">
+    
+    <!-- Smooth Transition Wrapper -->
+    <div id="content-wrapper" class="fade-transition space-y-6">
+      
+      <!-- 1. Centered Photo / GIF Container: Styled matching the photo slide boarder -->
+      <div class="w-full aspect-square max-w-[280px] mx-auto rounded-2xl overflow-hidden border-[1.5px] border-[#ffd1dc] bg-[#fff9fa] flex items-center justify-center shadow-sm">
+        <img id="display-image" src="" alt="Lovely Moment" class="w-full h-full object-cover">
+      </div>
+
+      <!-- 2. Message Container -->
+      <div class="space-y-2 px-2">
+        <!-- Slide number indicator: Styled matching pink tracking vibe -->
+        <span id="slide-number" class="text-xs uppercase tracking-[0.15em] text-pink-400 font-bold">Scene 1</span>
+        
+        <!-- The Message (Supports long or short text) -->
+        <p id="display-message" class="text-neutral-600 text-sm md:text-base leading-relaxed font-light">
+          Loading message...
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 3. Next Button Container: Clean thin separator and elegant button colors -->
+    <div class="pt-6 border-t border-[#ffd1dc] mt-6">
+      <button id="next-btn" onclick="nextSlide()" class="w-full py-3 bg-pink-500 hover:bg-pink-600 text-white font-semibold text-sm tracking-wider uppercase rounded-full shadow-md hover:shadow-pink-300/50 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300">
+        Next ➔
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // 🛠️ EDIT YOUR PHOTOS, GIFS, & MESSAGES HERE
+    // ==========================================
+    const slides = [
+      {
+        image: "h1.gif",
+        message: "Hey... so, I wanted to share something a little different with you.I actually spent the last day and a half completely locked in, writing lines of code, designing, and building this little corner of the internet from scratch. If you look closely, literally every single pixel, every transition, and every color was picked with you in mind. I’m pretty sure my text editor is tired of me by now, but honestly? I’ve never enjoyed debugging code more in my life, because every time I hit refresh and saw it coming together, I just kept picturing your reaction.I wanted to make a space that is entirely yours. I know I’m just an ordinary guy, and please know I am sending this to you with absolutely zero expectations. I don't expect anything in return, and you don’t have to feel pressured at all. I just really, really wanted to find a way to express how much I like you. Sometimes words fail me when I try to talk to you, so I figured I’d let my code do the talking instead. You have this amazing gravity, and even if I’m just quietly orbiting your world, I am so incredibly happy just to be a part of it. More than anything, I want this page to be a safe space for you. If you ever have a long, exhausting day, if the world feels a little too heavy, or if you ever find yourself feeling sad I want you to open this link. I want it to be a reminder that someone out there thinks you are the most wonderful, precious person, and is always ready to listen, help you carry the weight, or just make a fool of himself to get you to laugh. I’d happily spend another hundred hours coding just to bring a tiny bit of light to your day. You deserve the absolute world, and I hope this silly little creation of mine makes your heart flutter even just a fraction of how much mine does whenever you say my name. Let me know when you've clicked through all the slides... I hope it makes you smile. 💓"
+      },
+      {
+        image: "h2.gif",
+        message: "Hi, Shyris! There's something I've been wanting to tell you, and I hope you'll take a little time to read this because I genuinely mean every word.To be honest, sometimes I find myself confused about where I stand with you. There are moments when we talk and everything feels nice, then there are times when things suddenly become quiet. Sometimes, I feel like you only reach out when it's convenient for you, and I can't help but wonder if you're really interested in getting to know me or if I'm just someone you talk to whenever you feel like it. I don't want to assume things, though, because I know you have your own life, priorities, and reasons for being distant sometimes.But despite all that, there's one thing I'm actually sure of, and that's how I feel about you.I don't know if you realize how much I genuinely want to get to know you. I'm not here just because I'm bored, lonely, or looking for someone to talk to whenever I have nothing else to do. I'm here because it's you, Shyris. There's something about you that makes me want to stay a little longer, know you a little deeper, and discover even the smallest things about you.I know that feelings aren't something you can force, and I'm not asking you to be certain about me immediately. I understand that getting to know someone takes time. But I hope you know that if you ever decide to give me a chance, I won't make you question whether I'm interested or not. I'll do my best to make you feel that my intentions are real, not just through sweet words but through consistent actions.I want to be someone you can talk to about your random thoughts, your happiest moments, your bad days, and even the little things you think nobody would care about. I want to know what makes you smile, what makes you overthink, what makes you passionate, and all the things that make you who you are. And honestly, I don't need everything to happen quickly. I'm willing to take things slowly, as long as we're both making an effort. I don't need you to be perfect, and I don't expect you to be available all the time. I just hope that if we're going to give this a chance, it won't always feel like one person is trying harder than the other. I may not know exactly what the future holds for us, but I know that I'm certain about wanting to know you better. I'm not promising to be the perfect person, but I can promise that I'll be genuine, I'll communicate, and I'll do my best to make you feel appreciated. So, Shyris, if there's even a little part of you that's curious about what we could become, I'd really love for us to explore that possibility. And if I could leave you with one thing, it's this I'm not asking you to choose me right now. I'm just hoping you'll give me a reason to keep choosing to know you. Because among all the people I could spend my time getting to know, you're the person I'm genuinely interested in. And I hope someday, talking to me will be something you look forward to, too. ❤"
+      },
+      {
+        image: "h3.gif",
+        message: "Look at the screen... those two cats are so cute, right? Since they're already kissing, pwede bang humingi rin kahit isang kiss lang? Just kiddinggg. 🥹 I want you to know that I will never, ever get tired of making things like this for you. Coding for a day and a half is nothing compared to the smile I hope this brings to your face. That's just how I am when I truly like someone, I don't give up that easily. Yes, I've walked away in the past when my trust was completely broken, but as long as you're in my life, I will keep putting in the effort. I'm definitely not perfect I have my own bad traits, flaws, and attitude struggles. At the end of the day, I'm just an ordinary guy who is completely crazy about you, my favorite whiskers. (I call you that because when you smile, your dimples look exactly like cute little whiskers, and it's literally my favorite view in the world.🤭😝) You inspire me so much, Whiskers. but liking you has given me this sudden spark of motivation to chase bigger dreams and step into new opportunities, You make me want to be *more*. I still remember what you told me last time. Honestly, it hurt a little, but in a good way. It kept me real. I know you might not feel the same way about me, and that's completely okay. I genuinely hope that you find a guy who will treat you exactly the way you deserve someone who is your absolute ideal type and will love you right. I have zero bad thoughts about that. (Pero kung ayaw mo talaga sa akin, ipamigay mo na lang ako sa iba na nangangailangan ng maalaga, charot! Biro lang, sa'yo lang ako ganito.) Just like I said, when I like someone, I love differently with everything I've got. And source trust me, I already know deep down you’re secretly craving a giant hug and a kiss from me too, don't even deny it! Deny it all you want, but the cards don't lie. 😉 Click the button below whenever you're ready to see the main page I built for you. 💖"
+      }
+    ];
+
+    // ==========================================
+    // ⚙️ SLIDESHOW LOGIC
+    // ==========================================
+    let currentIndex = 0;
+    const contentWrapper = document.getElementById('content-wrapper');
+    const displayImage = document.getElementById('display-image');
+    const displayMessage = document.getElementById('display-message');
+    const slideNumber = document.getElementById('slide-number');
+    const nextBtn = document.getElementById('next-btn');
+
+    // Initialize the first slide
+    function loadSlide(index) {
+      displayImage.src = slides[index].image;
+      displayMessage.innerHTML = slides[index].message;
+      slideNumber.innerText = `Moment ${index + 1} of ${slides.length}`;
+      
+      // If it's the last slide, update the button label to indicate a page link
+      if (index === slides.length - 1) {
+        nextBtn.innerText = "Next Page ➔";
+      } else {
+        nextBtn.innerText = "Next ➔";
+      }
+    }
+
+    function nextSlide() {
+      // 1. Trigger the fade-out effect
+      contentWrapper.classList.add('fade-out');
+
+      // 2. Wait for the fade-out to finish, then swap content and fade back in
+      setTimeout(() => {
+        if (currentIndex < slides.length - 1) {
+          currentIndex++;
+          loadSlide(currentIndex);
+        } else {
+          // Action for the final slide: Redirects directly to the next page!
+          window.location.href = "nav.html"; 
+          return;
+        }
+
+        // Fade back in
+        contentWrapper.classList.remove('fade-out');
+      }, 500); // Must match the CSS transition speed (0.5s)
+    }
+
+    // Load first slide on page start
+    loadSlide(currentIndex);
+  </script>
+</body>
+</html>

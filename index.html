@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angeloqt</title>
+  <style>
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      color: #3f3939; /* Elegant dark charcoal */
+      /* Set global font to Montserrat */
+      font-family: 'Montserrat', sans-serif; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background-color: #fff5f6; /* Matching clean, soft warm-pink background */
+    }
+
+    /* Input Screen - Separate Background Photo & Pink Overlay */
+    #input-screen {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      /* ADD YOUR INPUT SCREEN BACKGROUND PHOTO URL HERE */
+      background-image: url('YOUR_PHOTO_URL_HERE.jpg'); 
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 20; 
+      transition: opacity 1.5s ease;
+      opacity: 1;
+    }
+
+    #input-screen::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 245, 246, 0.85); /* Semitransparent warm-pink backdrop matching the main website theme */
+      z-index: -1;
+    }
+
+    #input-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #3f3939; /* Soft dark charcoal text instead of pure white for high-end look */
+      font-family: 'Montserrat', sans-serif; /* Montserrat font */
+      font-weight: 700; /* Bold style for a modern look */
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+      text-shadow: none; /* Removed heavy text-shadow for a clean aesthetic */
+    }
+
+    input[type="text"] {
+      width: 80%;
+      max-width: 400px;
+      padding: 15px 25px;
+      background: #fff;
+      border: 1.5px solid #ffd1dc; /* Thin pink aesthetic border */
+      border-radius: 30px; 
+      color: #3f3939;
+      font-size: 1.1rem;
+      text-align: center;
+      outline: none;
+      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(255, 182, 193, 0.15);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    input[type="text"]:focus {
+      border-color: #ff69b4; 
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    }
+
+    button {
+      padding: 15px 40px;
+      background: #ff69b4; 
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    button:hover {
+      background: #ff1493; 
+      transform: scale(1.02);
+      box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+    }
+
+    /* Phase 2: Cinematic Screen Styling */
+    #movie-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none; /* Keep hidden initially so it doesn't leak into the input screen */
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      background-color: #fff5f6;
+      
+      /* --- MOVIE SCREEN SPECIFIC BACKGROUND GIF --- */
+      background-image: url('bg1.gif'); 
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Shown dynamically when startCinematic() fires */
+    #movie-screen.visible {
+      display: flex;
+    }
+
+    /* --- TRANSPARENT PINK-DARK OVERLAY FOR TEXT READABILITY --- */
+    #movie-screen::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 245, 246, 0.85); /* Smooth overlay matching main page's look */
+      z-index: 1;
+    }
+
+    /* --- ADDED CINEMATIC VIDEO STYLING (Optional) --- */
+    #bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .cinema-text {
+      font-size: 2rem; /* Adjusted slightly to look pristine with longer, sweet paragraphs */
+      line-height: 1.6;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 1.2s ease, transform 3s ease-out;
+      position: absolute;
+      width: 85%;
+      max-width: 800px;
+      color: #3f3939; /* Sleek elegant text instead of saturated pink */
+      font-family: 'Montserrat', sans-serif; /* Set cinematic messages to Montserrat */
+      font-weight: 500;
+      z-index: 2; /* Keeps text above background overlays */
+    }
+
+    /* Cinematic Text Effects */
+    .cinema-text.active {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .cinema-text.fade-out {
+      opacity: 0;
+      transform: scale(1.1) translateY(-15px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    /* Highlight class */
+    .highlight {
+      color: #ff1493;
+      font-weight: 700; /* Extra bold highlight for Montserrat */
+      text-shadow: 0 0 10px rgba(255, 20, 147, 0.2);
+    }
+
+    /* Style for the 'Final Enter' button */
+    #final-enter-btn {
+      position: absolute;
+      bottom: -100px; 
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none; 
+      transition: bottom 1s ease, pointer-events 0.1s ease;
+      z-index: 3;
+      background: #ff69b4;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    }
+
+    .cinema-text.active #final-enter-btn {
+      bottom: -80px; 
+      pointer-events: auto; 
+    }
+  </style>
+  <!-- Google Fonts Link importing Montserrat (various weights) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Audio Element -->
+  <audio id="bg-music" src="m1.mp3" preload="auto"></audio>
+
+  <div id="app">
+    <!-- Input Screen -->
+    <div id="input-screen">
+      <h1> Enter your name 🤭</h1>
+      <input type="text" id="userName" placeholder="YOUR NAME HERE" maxlength="20">
+      <br>
+      <button onclick="startCinematic()">Enter</button>
+    </div>
+  </div>
+
+  <!-- Cinematic Screen -->
+  <div id="movie-screen">
+    <!-- Optional loop video element can be pasted here if needed -->
+  </div>
+
+  <script>
+    // Listen for "Enter" keypress in the input field
+    document.getElementById('userName').addEventListener('keypress', function(event) {
+      if (event.key === 'Enter') {
+        startCinematic();
+      }
+    });
+
+    function startCinematic() {
+      const nameInput = document.getElementById('userName').value.trim();
+      
+      if (nameInput === "") {
+        alert("Please enter your name cutie! 💖");
+        return;
+      }
+
+      // 1. Play Music
+      const music = document.getElementById('bg-music');
+      music.play().catch(error => {
+        console.log("Audio play failed:", error);
+      });
+
+      // Hide the input screen
+      const inputScreen = document.getElementById('input-screen');
+      inputScreen.classList.add('hidden');
+
+      // Make movie screen visible with its specific background
+      const movieScreen = document.getElementById('movie-screen');
+      movieScreen.classList.add('visible');
+
+      // 2. TIMED LYRICS/MESSAGES STORY SEQUENCE (Styled to match David Guetta's "Crush")
+      const slidesData = [
+        { text: `Hey, <span class="highlight">${nameInput}</span>... listen closely to the music.`, time: 1000 },
+        { text: `I hung up the phone tonight... but my mind didn't turn off.`, time: 5500 },
+        { text: `To be honest, something deep inside me has changed.`, time: 10000 },
+        { text: `There's this crazy, beautiful fever in my liquid dreams...`, time: 14500 },
+        { text: `And it keeps whispering your name, over and over.`, time: 19000 },
+        { text: `I try to beat it down, try to keep it hidden so I don't look silly...`, time: 23500 },
+        { text: `But it's a strange kind of gravity, <span class="highlight">${nameInput}</span>.`, time: 28500 },
+        { text: `It's the kind where you aren't even trying to pull me in...`, time: 33000 },
+        { text: `Yet, I still find myself orbiting around you anyway.`, time: 37500 },
+        { text: `Do you ever think about us? Because I think about you constantly.`, time: 42000 },
+        { text: `I know I'm just someone ordinary...`, time: 46500 },
+        { text: `And I don't ever expect someone as wonderful as you to like someone like me.`, time: 51000 },
+        { text: `But in this life, just getting to watch your light shine is enough.`, time: 56000 },
+        { text: `I don't need to hold the camera, I'm just so happy to be in the audience.`, time: 61000 },
+        { text: `Is this real? Or am I just completely rushing into a crush?`, time: 66000 },
+        { text: `I'd never force a script that isn't yours to write, <span class="highlight">${nameInput}</span>.`, time: 71000 },
+        { text: `But I wanted you to know, quietly and with zero expectations...`, time: 76000 },
+        { text: `That I am completely, utterly captivated by you.`, time: 81000 },
+        { text: `Even if I'm just a background character in your masterpiece...`, time: 86000 },
+        { text: `I'd still choose to be in your movie than any other film in the world. ✨`, time: 91000 }
+      ];
+
+      // Build slides in the DOM
+      const existingVideo = movieScreen.querySelector('video');
+      movieScreen.innerHTML = ''; 
+      if (existingVideo) {
+        movieScreen.appendChild(existingVideo);
+      }
+      
+      slidesData.forEach((slide, index) => {
+        const slideDiv = document.createElement('div');
+        slideDiv.id = `slide-${index}`;
+        slideDiv.className = 'cinema-text';
+        
+        // Final slide gets the custom site enter button
+        if (index === slidesData.length - 1) {
+          slideDiv.innerHTML = slide.text + `<br><button id="final-enter-btn" onclick="redirectToPage()">Enter Site</button>`;
+        } else {
+          slideDiv.innerHTML = slide.text;
+        }
+        
+        movieScreen.appendChild(slideDiv);
+      });
+
+      // Begin running the dynamic timeline
+      runMusicTimeline(slidesData);
+    }
+
+    // Controls slide changes based on specific timestamps
+    function runMusicTimeline(slidesData) {
+      let currentActiveSlide = null;
+
+      slidesData.forEach((slide, index) => {
+        // Schedule each slide to show up
+        setTimeout(() => {
+          // If a previous slide was active, clear and fade it out
+          if (currentActiveSlide !== null) {
+            const previousSlide = document.getElementById(`slide-${currentActiveSlide}`);
+            if (previousSlide) {
+              previousSlide.classList.remove('active');
+              previousSlide.classList.add('fade-out');
+            }
+          }
+
+          // Activate new slide
+          const currentSlide = document.getElementById(`slide-${index}`);
+          if (currentSlide) {
+            currentSlide.classList.add('active');
+            currentActiveSlide = index;
+          }
+        }, slide.time);
+      });
+    }
+
+    function redirectToPage() {
+      window.location.href = 'home.html';
+    }
+  </script>
+</body>
+</html>
