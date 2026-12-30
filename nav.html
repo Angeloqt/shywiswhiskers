@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angeloqt</title>
+  
+  <!-- Tailwind CSS for clean layout structure -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Montserrat for modern text & Playfair for serif elegance -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #fff5f6; /* Super soft, warm pink background */
+      color: #3f3939; /* Deep charcoal for high-contrast readability */
+    }
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Sleek minimalist aesthetic borders */
+    .aesthetic-border {
+      border: 1.5px solid #ffd1dc;
+    }
+    .aesthetic-border-b {
+      border-bottom: 1.5px solid #ffd1dc;
+    }
+    /* Soft hover transitions */
+    .cute-card {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cute-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(255, 182, 193, 0.4);
+      background-color: #fff9fa;
+    }
+    /* Hide scrollbar but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-pink-100 selection:text-pink-600">
+
+  <!-- NAVIGATION HEADER -->
+  <header class="w-full bg-[#fff5f6]/80 backdrop-blur-md aesthetic-border-b px-6 py-4 md:px-12 flex justify-between items-center sticky top-0 z-50">
+    <div class="text-sm font-bold tracking-[0.15em] text-pink-500">SAFE LITTLE SPACE FOR SHYWIS🫧</div>
+    <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-wider font-semibold text-neutral-500">
+      <a href="#gallery" class="hover:text-pink-500 transition-colors">Photos</a>
+      <a href="#music" class="hover:text-pink-500 transition-colors">Music</a>
+      <a href="#activities" class="hover:text-pink-500 transition-colors">Activities</a>
+      <a href="#letters" class="hover:text-pink-500 transition-colors">Letters</a>
+    </nav>
+    <div class="text-xs uppercase bg-white px-3 py-1.5 rounded-full text-pink-400 font-semibold border border-pink-200">
+      Made with Love ✨
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="w-full max-w-4xl mx-auto px-6 py-12 space-y-16">
+
+    <!-- SECTION 1: 3-PHOTO SLIDE -->
+    <section id="gallery" class="space-y-6">
+      <div class="text-center">
+        <span class="text-xs uppercase tracking-[0.2em] text-pink-400 font-bold">Moments Frozen in Time</span>
+        <h2 class="text-3xl serif-title font-light text-neutral-800 mt-1">Our Snapshot Gallery</h2>
+      </div>
+
+      <!-- Carousel Container -->
+      <div class="relative w-full aspect-[4/3] max-w-lg mx-auto rounded-3xl overflow-hidden aesthetic-border shadow-md bg-white">
+        <!-- Slides Wrapper -->
+        <div id="carousel-track" class="w-full h-full flex transition-transform duration-500 ease-out">
+          
+          <!-- Slide 1 -->
+          <div class="w-full h-full flex-shrink-0 relative bg-[#fff5f6] flex items-center justify-center">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 375">
+              <rect width="100%" height="100%" fill="#fff5f6" />
+              <g transform="translate(218, 55)">
+                <rect x="0" y="15" width="64" height="44" rx="10" fill="#fff0f2" stroke="#ffd1dc" stroke-width="2" />
+                <rect x="12" y="7" width="20" height="10" rx="3" fill="#ffd1dc" />
+                <circle cx="52" cy="25" r="3" fill="#ff69b4" />
+                <circle cx="32" cy="37" r="14" fill="#ffffff" stroke="#ffd1dc" stroke-width="2" />
+                <circle cx="32" cy="37" r="9" fill="#ffe4e8" />
+                <circle cx="35" cy="34" r="3" fill="#ffffff" />
+              </g>
+              <text x="250" y="150" font-family="'Montserrat', sans-serif" font-weight="600" font-size="11" fill="#f472b6" letter-spacing="3" text-anchor="middle">SNAP! 📸</text>
+              <text x="250" y="195" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">"wala pa akong malalagay</text>
+              <text x="250" y="222" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">kase wala pa tayong</text>
+              <text x="250" y="249" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">picture together 😝"</text>
+              <line x1="210" y1="285" x2="290" y2="285" stroke="#ffd1dc" stroke-width="1.5" stroke-linecap="round" />
+              <text x="250" y="318" font-family="'Montserrat', sans-serif" font-weight="600" font-size="9" fill="#f472b6" letter-spacing="2" text-anchor="middle">WAITING FOR OUR FIRST PHOTO ✨</text>
+            </svg>
+          </div>
+
+          <!-- Slide 2: EMBEDDED CUSTOM SVG PHOTO PLACEHOLDER -->
+          <div class="w-full h-full flex-shrink-0 relative bg-[#fff5f6] flex items-center justify-center">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 375">
+              <rect width="100%" height="100%" fill="#fff5f6"/>
+              <g transform="translate(218, 55)">
+                <rect x="0" y="15" width="64" height="44" rx="10" fill="#fff0f2" stroke="#ffd1dc" stroke-width="2" />
+                <rect x="12" y="7" width="20" height="10" rx="3" fill="#ffd1dc" />
+                <circle cx="52" cy="25" r="3" fill="#ff69b4" />
+                <circle cx="32" cy="37" r="14" fill="#ffffff" stroke="#ffd1dc" stroke-width="2" />
+                <circle cx="32" cy="37" r="9" fill="#ffe4e8" />
+                <circle cx="35" cy="34" r="3" fill="#ffffff" />
+              </g>
+              <text x="250" y="150" font-family="'Montserrat', sans-serif" font-weight="600" font-size="11" fill="#f472b6" letter-spacing="3" text-anchor="middle">SNAP! 📸</text>
+              <text x="250" y="195" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">"wala pa akong malalagay</text>
+              <text x="250" y="222" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">kase wala pa tayong</text>
+              <text x="250" y="249" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">picture together 😝"</text>
+              <line x1="210" y1="285" x2="290" y2="285" stroke="#ffd1dc" stroke-width="1.5" stroke-linecap="round" />
+              <text x="250" y="318" font-family="'Montserrat', sans-serif" font-weight="600" font-size="9" fill="#f472b6" letter-spacing="2" text-anchor="middle">WAITING FOR OUR FIRST PHOTO ✨</text>
+            </svg>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="w-full h-full flex-shrink-0 relative bg-[#fff5f6] flex items-center justify-center">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 375">
+              <rect width="100%" height="100%" fill="#fff5f6" />
+              <g transform="translate(218, 55)">
+                <rect x="0" y="15" width="64" height="44" rx="10" fill="#fff0f2" stroke="#ffd1dc" stroke-width="2" />
+                <rect x="12" y="7" width="20" height="10" rx="3" fill="#ffd1dc" />
+                <circle cx="52" cy="25" r="3" fill="#ff69b4" />
+                <circle cx="32" cy="37" r="14" fill="#ffffff" stroke="#ffd1dc" stroke-width="2" />
+                <circle cx="32" cy="37" r="9" fill="#ffe4e8" />
+                <circle cx="35" cy="34" r="3" fill="#ffffff" />
+              </g>
+              <text x="250" y="150" font-family="'Montserrat', sans-serif" font-weight="600" font-size="11" fill="#f472b6" letter-spacing="3" text-anchor="middle">SNAP! 📸</text>
+              <text x="250" y="195" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">"wala pa akong malalagay</text>
+              <text x="250" y="222" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">kase wala pa tayong</text>
+              <text x="250" y="249" font-family="'Montserrat', sans-serif" font-weight="500" font-size="14" fill="#3f3939" text-anchor="middle">picture together 😝"</text>
+              <line x1="210" y1="285" x2="290" y2="285" stroke="#ffd1dc" stroke-width="1.5" stroke-linecap="round" />
+              <text x="250" y="318" font-family="'Montserrat', sans-serif" font-weight="600" font-size="9" fill="#f472b6" letter-spacing="2" text-anchor="middle">WAITING FOR OUR FIRST PHOTO ✨</text>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-pink-500 rounded-full p-3 shadow-md transition-all active:scale-95">
+          ➔
+        </button>
+        <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-pink-500 rounded-full p-3 shadow-md rotate-180 transition-all active:scale-95">
+          ➔
+        </button>
+      </div>
+    </section>
+
+    <hr class="border-pink-200">
+
+    <!-- SECTION 2: FAV MUSIC OF HER & ME -->
+    <section id="music" class="space-y-8">
+      <div class="text-center">
+        <span class="text-xs uppercase tracking-[0.2em] text-pink-400 font-bold">Now Playing in Our Hearts</span>
+        <h2 class="text-3xl serif-title font-light text-neutral-800 mt-1">Shared Soundtracks</h2>
+      </div>
+
+      <div class="space-y-6 max-w-md mx-auto">
+        <!-- 1. HER FAVORITE MUSIC CARD -->
+        <div class="bg-white rounded-2xl p-6 aesthetic-border shadow-sm flex items-center gap-6 cute-card">
+          <!-- Album Art -->
+          <div class="w-24 h-24 rounded-xl overflow-hidden bg-pink-100 flex-shrink-0 relative group">
+            <img src="pic.jpg" alt="Album Cover" class="w-full h-full object-cover">
+            <button onclick="toggleSong('her-song', 'her-btn')" id="her-btn" class="absolute inset-0 bg-black/40 hover:bg-black/50 flex items-center justify-center transition-all">
+              <!-- Play Icon -->
+              <span id="her-btn-icon" class="text-white text-3xl transition-transform hover:scale-110">▶</span>
+            </button>
+          </div>
+
+          <!-- Track Info -->
+          <div class="flex-grow space-y-2">
+            <div>
+              <h3 class="text-lg font-bold text-neutral-800">Damned</h3>
+              <p class="text-xs text-neutral-500">Miguel</p>
+              <p class="text-[10px] text-pink-400 font-semibold tracking-wider uppercase mt-1">Her Recent Favorite Song 💖</p>
+            </div>
+            <!-- Cute Custom Playback Bar (Static aesthetic element) -->
+            <div class="space-y-1">
+              <div class="w-full h-1 bg-pink-100 rounded-full overflow-hidden">
+                <div id="her-progress" class="w-0 h-full bg-pink-400 rounded-full transition-all duration-300"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-neutral-400">
+                <span id="her-time">0:00</span>
+                <span>3:27</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. MY FAVORITE MUSIC CARD -->
+        <div class="bg-white rounded-2xl p-6 aesthetic-border shadow-sm flex items-center gap-6 cute-card">
+          <!-- Album Art -->
+          <div class="w-24 h-24 rounded-xl overflow-hidden bg-pink-100 flex-shrink-0 relative group">
+            <img src="angelo.jpg" alt="Album Cover" class="w-full h-full object-cover">
+            <button onclick="toggleSong('my-song', 'my-btn')" id="my-btn" class="absolute inset-0 bg-black/40 hover:bg-black/50 flex items-center justify-center transition-all">
+              <!-- Play Icon -->
+              <span id="my-btn-icon" class="text-white text-3xl transition-transform hover:scale-110">▶</span>
+            </button>
+          </div>
+
+          <!-- Track Info -->
+          <div class="flex-grow space-y-2">
+            <div>
+              <h3 class="text-lg font-bold text-neutral-800">I Like U</h3>
+              <p class="text-xs text-neutral-500">NIKKI</p>
+              <p class="text-[10px] text-pink-400 font-semibold tracking-wider uppercase mt-1">My Recent Favorite Song 🤭</p>
+            </div>
+            <!-- Cute Custom Playback Bar -->
+            <div class="space-y-1">
+              <div class="w-full h-1 bg-pink-100 rounded-full overflow-hidden">
+                <div id="my-progress" class="w-0 h-full bg-pink-400 rounded-full transition-all duration-300"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-neutral-400">
+                <span id="my-time">0:00</span>
+                <span>4:27</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden Audio Engines -->
+      <audio id="her-song" src="damned.mp3" preload="auto"></audio>
+      <audio id="my-song" src="m3.mp3" preload="auto"></audio>
+    </section>
+
+    <hr class="border-pink-200">
+
+    <!-- SECTION 3: ACTIVITIES TO DO WITH HER -->
+    <section id="activities" class="space-y-6">
+      <div class="text-center">
+        <span class="text-xs uppercase tracking-[0.2em] text-pink-400 font-bold">Upcoming Adventures</span>
+        <h2 class="text-3xl serif-title font-light text-neutral-800 mt-1">Activities to Do with Her</h2>
+      </div>
+
+      <!-- Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Activity 1 -->
+        <div class="bg-white p-6 rounded-2xl aesthetic-border cute-card space-y-4">
+          <div class="text-3xl">☕</div>
+          <h3 class="text-lg font-semibold text-neutral-800">Cozy Coffee Date</h3>
+          <p class="text-xs text-neutral-500 leading-relaxed font-light">
+            Finding a quiet local cafe, trying seasonal sweet treats, and just sitting across from you while talking about everything.
+          </p>
+        </div>
+
+        <!-- Activity 2 -->
+        <div class="bg-white p-6 rounded-2xl aesthetic-border cute-card space-y-4">
+          <div class="text-3xl">🌅</div>
+          <h3 class="text-lg font-semibold text-neutral-800">Chasing Sunsets</h3>
+          <p class="text-xs text-neutral-500 leading-relaxed font-light">
+            Taking a long wander with you to find a perfect spot to watch the sun go down and paint the sky in pink and purple colors.
+          </p>
+        </div>
+
+        <!-- Activity 3 -->
+        <div class="bg-white p-6 rounded-2xl aesthetic-border cute-card space-y-4">
+          <div class="text-3xl">🍿</div>
+          <h3 class="text-lg font-semibold text-neutral-800">Comfy Movie Night</h3>
+          <p class="text-xs text-neutral-500 leading-relaxed font-light">
+            Piling up a ridiculous amount of pillows, ordering her favorite snacks, and binge-watching comfort films under warm blankets.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="border-pink-200">
+
+    <!-- SECTION 4: CUTE LETTERS / QUOTE CORNER (AT LEAST 5) -->
+    <section id="letters" class="space-y-6">
+      <div class="text-center">
+        <span class="text-xs uppercase tracking-[0.2em] text-pink-400 font-bold">Letters from My Heart</span>
+        <h2 class="text-3xl serif-title font-light text-neutral-800 mt-1">Cute Letter Corner</h2>
+      </div>
+
+      <!-- Tabbed Interactive Quote Window -->
+      <div class="max-w-2xl mx-auto bg-white rounded-2xl aesthetic-border p-6 md:p-8 shadow-sm space-y-6">
+        
+        <!-- Tab Selectors (5 buttons) -->
+        <div class="flex justify-center gap-2 md:gap-4 overflow-x-auto pb-2 no-scrollbar">
+          <button onclick="showLetter(0)" class="letter-tab px-4 py-2 bg-pink-100 hover:bg-pink-200 text-pink-600 text-xs rounded-full font-bold transition-all whitespace-nowrap active-tab">Letter 1</button>
+          <button onclick="showLetter(1)" class="letter-tab px-4 py-2 bg-pink-50 hover:bg-pink-100 text-pink-400 text-xs rounded-full font-bold transition-all whitespace-nowrap">Letter 2</button>
+          <button onclick="showLetter(2)" class="letter-tab px-4 py-2 bg-pink-50 hover:bg-pink-100 text-pink-400 text-xs rounded-full font-bold transition-all whitespace-nowrap">Letter 3</button>
+          <button onclick="showLetter(3)" class="letter-tab px-4 py-2 bg-pink-50 hover:bg-pink-100 text-pink-400 text-xs rounded-full font-bold transition-all whitespace-nowrap">Letter 4</button>
+          <button onclick="showLetter(4)" class="letter-tab px-4 py-2 bg-pink-50 hover:bg-pink-100 text-pink-400 text-xs rounded-full font-bold transition-all whitespace-nowrap">Letter 5</button>
+        </div>
+
+        <!-- The Content Container -->
+        <div class="min-h-[160px] flex flex-col justify-center text-center px-4 space-y-4">
+          <p id="letter-content" class="serif-title text-lg md:text-xl font-light italic leading-relaxed text-neutral-700">
+            I love it when you message me. It always brings a smile to my face, no matter what I’m doing.
+          </p>
+          <span class="text-xs text-pink-400 font-semibold uppercase tracking-wider">— Angeloqt</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-white aesthetic-border-t py-10 px-6 text-center text-xs text-neutral-400 tracking-wider font-light">
+    <div class="max-w-xl mx-auto space-y-2">
+      <p class="font-cursive text-2xl text-pink-400 mb-2">you make my life so colorful</p>
+      <p>© 2026 Angeloqt to Shywis "whiskers".</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // ⚙️ 1. SLIDER / CAROUSEL LOGIC
+    // ==========================================
+    let currentSlideIndex = 0;
+    const track = document.getElementById('carousel-track');
+    const totalSlides = 3;
+
+    // Fixed slider update behavior
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+      } else {
+        currentSlideIndex = totalSlides - 1; // Wrap around to end
+      }
+      updateCarousel();
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < totalSlides - 1) {
+        currentSlideIndex++;
+      } else {
+        currentSlideIndex = 0; // Wrap around to start
+      }
+      updateCarousel();
+    }
+
+
+    // ==========================================
+    // ⚙️ 2. PLAY / PAUSE MUSIC ENGINE
+    // ==========================================
+    function toggleSong(audioId, buttonId) {
+      const audio = document.getElementById(audioId);
+      const btnIcon = document.getElementById(buttonId + '-icon');
+      const progress = document.getElementById(audioId === 'her-song' ? 'her-progress' : 'my-progress');
+      const timeDisplay = document.getElementById(audioId === 'her-song' ? 'her-time' : 'my-time');
+
+      // Pause the other song if it is currently playing
+      const otherAudioId = audioId === 'her-song' ? 'my-song' : 'her-song';
+      const otherBtnId = audioId === 'her-song' ? 'my-btn-icon' : 'her-btn-icon';
+      const otherAudio = document.getElementById(otherAudioId);
+      const otherBtnIcon = document.getElementById(otherBtnId);
+
+      if (!otherAudio.paused) {
+        otherAudio.pause();
+        otherBtnIcon.innerText = "▶";
+      }
+
+      // Toggle current song
+      if (audio.paused) {
+        audio.play().then(() => {
+          btnIcon.innerText = "❚❚";
+        }).catch(err => console.log("Audio playback failed: ", err));
+      } else {
+        audio.pause();
+        btnIcon.innerText = "▶";
+      }
+
+      // Update progress bar tracking dynamically
+      audio.ontimeupdate = () => {
+        if (audio.duration) {
+          const percentage = (audio.currentTime / audio.duration) * 100;
+          progress.style.width = percentage + "%";
+        }
+        
+        // Formating elapsed time tracking
+        let minutes = Math.floor(audio.currentTime / 60);
+        let seconds = Math.floor(audio.currentTime % 60);
+        if (seconds < 10) seconds = '0' + seconds;
+        timeDisplay.innerText = `${minutes}:${seconds}`;
+      };
+
+      // Reset when song finishes playing
+      audio.onended = () => {
+        btnIcon.innerText = "▶";
+        progress.style.width = "0%";
+        timeDisplay.innerText = "0:00";
+      };
+    }
+
+
+    // ==========================================
+    // ✉️ 3. CUTE LETTERS CORNER DATA (5 Letters)
+    // ==========================================
+    const letters = [
+      "I love it when you message me. It always brings a smile to my face, no matter what I’m doing.",
+      "I find myself constantly thinking about you and the time we spend together. You’ve occupied a very special place in my mind.",
+      "Every time I hear your name or see your photo, my heart does a little skip. You have such a cute smile that brightens my day.",
+      "You have a unique combination of qualities that I find truly admirable. The more I get to know you, the more I like you.",
+      "I really value our connection and look forward to any opportunity to spend more time with you. You make my days a little better, just by being you."
+    ];
+
+    function showLetter(index) {
+      // Fade-out element slightly for a beautiful aesthetic transition
+      const contentEl = document.getElementById('letter-content');
+      contentEl.style.opacity = '0';
+      
+      setTimeout(() => {
+        contentEl.innerText = letters[index];
+        contentEl.style.opacity = '1';
+      }, 200);
+
+      // Stylize active / inactive buttons
+      const tabs = document.querySelectorAll('.letter-tab');
+      tabs.forEach((tab, tIdx) => {
+        if (tIdx === index) {
+          tab.classList.remove('bg-pink-50', 'text-pink-400');
+          tab.classList.add('bg-pink-100', 'text-pink-600');
+        } else {
+          tab.classList.remove('bg-pink-100', 'text-pink-600');
+          tab.classList.add('bg-pink-50', 'text-pink-400');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
